@@ -1,0 +1,655 @@
+
+/* General styling */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+#root {
+  max-width: none;
+  text-align: initial;
+}
+
+/* Main app background */
+body {
+  background-color: #EAF4FF;
+  color: #26354A;
+  transition: 0.3s;
+}
+
+/* Main app */
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #EAF4FF;
+  color: #26354A;
+  transition: 0.3s;
+  padding: 30px;
+}
+
+/* Dark theme */
+body:has(.dark-theme) {
+  background-color: #202B40;
+}
+
+.app-shell.dark-theme {
+  background-color: #202B40;
+  color: #FFFFFF;
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin: 20px auto 30px;
+  padding: 15px 30px;
+  background-color: #EAF4FF;
+  border-radius: 12px;
+}
+
+.nav-title {
+  position: absolute;
+  left: 30px;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-title {
+  position: absolute;
+  left: -700px;
+}
+
+/* Dark navigation */
+body:has(.dark-theme) nav {
+  background-color: #202B40;
+}
+
+body:has(.dark-theme) nav ul li a {
+  color: white;
+}
+
+/* Header */
+.app-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.app-header h1 {
+  text-align: center;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  position: absolute;
+  right: 0;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* City selection */
+.city-select {
+  margin: 20px 0;
+  padding: 10px;
+  border: 1px solid #B8CDE5;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Temperature */
+.temperature-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.temperature-row h2 {
+  text-align: center;
+}
+
+/* Unit toggle */
+.unit-toggle {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Weather details */
+.weather-details {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.weather-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+}
+
+.weather-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.weather-item dd {
+  margin: 0;
+}
+
+/* Dark theme buttons and dropdown */
+.dark-theme button,
+.dark-theme select {
+  background-color: #444;
+  color: rgb(185, 162, 162);
+  border-color: #bc8686;
+}
+
+/* Contact and About pages */
+body:has(.dark-theme) {
+  color: rgb(215, 201, 201);
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 20px;
+  }
+
+  nav {
+    padding: 15px;
+  }
+
+  nav ul {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  nav ul li a {
+    font-size: 16px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .theme-toggle {
+    position: static;
+    margin-top: 10px;
+  }
+
+  .temperature-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Contact page */
+.contact-page {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  margin: 30px auto;
+}
+
+.contact-intro {
+  margin-bottom: 100px;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  text-align: left;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.contact-info,
+.contact-form {
+  flex: 1;
+  min-width: 280px;
+  padding: 25px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #26354A;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contact-info p {
+  margin: 20px 0;
+}
+
+.contact-info a {
+  display: block;
+  color: #467BB5;
+  text-decoration: none;
+  margin-top: 5px;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #B8CDE5;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.contact-form button {
+  padding: 12px;
+  background-color: #F0EEFF;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background-color: #315F91;
+}
+
+/* Dark theme contact page */
+.dark-theme .contact-info,
+.dark-theme .contact-form {
+  background-color: #303E55;
+  color: white;
+}
+
+.dark-theme .contact-form input,
+.dark-theme .contact-form textarea {
+  background-color: #202B40;
+  color: white;
+  border-color: #60718A;
+}
+
+@media (max-width: 600px) {
+  .contact-container {
+    flex-direction: column;
+  }
+}
+
+
+/* Dark theme text visibility */
+.app-shell.dark-theme {
+  background-color: #202B40;
+  color: #FFFFFF;
+}
+
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme p,
+.dark-theme dt,
+.dark-theme dd,
+.dark-theme label {
+  color: #FFFFFF;
+}
+
+/* Dark theme buttons */
+.dark-theme button {
+  background-color: #444;
+  color: white;
+  border: 1px solid #666;
+}
+
+/* Dark theme dropdown */
+.dark-theme select {
+  background-color: #444;
+  color: white;
+  border: 1px solid #666;
+}
+
+/* Weather details */
+.dark-theme .weather-details,
+.dark-theme .weather-description,
+.dark-theme .temperature-row {
+  color: white;
+}
+
+
+/* Navigation links */
+nav ul li a {
+  text-decoration: none;
+  color: #26354A;
+  font-size: 18px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+/* Hover effect */
+nav ul li a:hover {
+  background-color: #CFE3FA;
+  color: #315F91;
+}
+
+/* Active page highlight */
+nav ul li a.active {
+  background-color: #B8D5F5;
+  color: #244F7D;
+  font-weight: bold;
+}
+
+/* Dark theme navigation */
+body:has(.dark-theme) nav ul li a {
+  color: white;
+}
+
+body:has(.dark-theme) nav ul li a:hover {
+  background-color: #405575;
+  color: white;
+}
+
+body:has(.dark-theme) nav ul li a.active {
+  background-color: #50698D;
+  color: white;
+  font-weight: bold;
+}
+
+
+/* Welcome section */
+.welcome-section {
+  text-align: center;
+  max-width: 650px;
+  margin: 25px auto;
+}
+
+.welcome-section h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.welcome-section p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Dark theme */
+.dark-theme .welcome-section h2,
+.dark-theme .welcome-section p {
+  color: white;
+}
+
+
+/* Weather layout */
+.weather-layout {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 50px;
+  margin: 50px auto;
+}
+
+/* Left side */
+.weather-left {
+  flex: 1;
+  padding: 25px;
+  text-align: left;
+}
+
+.weather-left h2 {
+  font-size: 28px;
+}
+
+.weather-left p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Right side */
+.weather-right {
+  flex: 1;
+  padding: 25px;
+  text-align: center;
+  background-color: #FFFFFF;
+  color: #26354A;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Temperature */
+.temperature-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.temperature-row h2 {
+  font-size: 23px;
+}
+
+/* Weather details */
+.weather-details {
+  margin-top: 20px;
+}
+
+.weather-description {
+  text-transform: capitalize;
+  font-size: 18px;
+}
+
+.weather-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.weather-item {
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+  gap: 15px;
+}
+
+.weather-item dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+/* Dark theme */
+.dark-theme .weather-right {
+  background-color: #303E55;
+  color: white;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+  .weather-layout {
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px auto;
+  }
+
+  .weather-left,
+  .weather-right {
+    width: 100%;
+  }
+}
+
+.weather-left {
+  flex: 1;
+  text-align: left;
+  padding: 25px;
+}
+
+.weather-left h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.weather-left p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.weather-right {
+  flex: 1;
+  padding: 30px;
+  text-align: center;
+  background-color: white;
+  color: #26354A;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.temperature-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.temperature-row h2 {
+  font-size: 23px;
+}
+
+.weather-details {
+  margin-top: 20px;
+}
+
+.weather-description {
+  font-size: 18px;
+  text-transform: capitalize;
+}
+
+.weather-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.weather-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border-bottom: 1px solid #E1E8F0;
+}
+
+.weather-item dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+.dark-theme .weather-right {
+  background-color: #303E55;
+  color: white;
+}
+
+.dark-theme .weather-item {
+  border-bottom-color: #52627A;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+  .weather-layout {
+    flex-direction: column;
+    gap: 20px;
+    margin: 20px auto;
+  }
+
+  .weather-left,
+  .weather-right {
+    width: 100%;
+  }
+}
+
+
+.about-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 25px;
+  text-align: center;
+}
+
+.about-page > p {
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.about-card {
+  background-color: #c5daee;
+  color: #26354A;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.about-card p {
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .about-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.weather-left {
+  transform: translateY(-20px);
+}
+
+.weather-right {
+  transform: translateY(-20px);
+  background-color: #c5daee;
+}
+
+.about-card {
+  background-color: #c5daee;
+  color: #26354A;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
