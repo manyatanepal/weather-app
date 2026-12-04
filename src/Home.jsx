@@ -1,4 +1,3 @@
-
 import axios from "axios";
 import { useEffect, useState } from "react";
 import "./App.css";
@@ -109,16 +108,15 @@ function Home() {
             value={city}
             onChange={(e) => setCity(e.target.value)}
           >
-            <option value="Kathmandu">Kathmandu</option>
-            <option value="Pokhara">Pokhara</option>
-            <option value="Lalitpur">Lalitpur</option>
-            <option value="Biratnagar">Biratnagar</option>
-            <option value="Dharan">Dharan</option>
+            <option value="Kathmandu">Kathmandu, Nepal</option>
+            <option value="London">London , UK</option>
+            <option value="Tokyo">Tokyo , Japan</option>
+            <option value="New York">New York, USA</option>
+            <option value="Sydney">Sydney , Australia</option>
           </select>
         </div>
 
         {/* Right Side */}
-
         <div className="weather-right">
 
           {/* Loading Message */}
